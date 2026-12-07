@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXORA | SaaS Analytics Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <span>NEXORA</span>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">N</div>
+            <div class="workspace-info">
+                <strong>Nexora Inc.</strong>
+                <small>Enterprise Plan</small>
+            </div>
+            <i data-lucide="chevrons-up-down"></i>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="#overview" class="nav-link active" data-page="overview">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="#analytics" class="nav-link" data-page="analytics">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="#customers" class="nav-link" data-page="customers">
+                <i data-lucide="users"></i>
+                <span>Customers</span>
+            </a>
+
+            <a href="#transactions" class="nav-link" data-page="transactions">
+                <i data-lucide="wallet"></i>
+                <span>Transactions</span>
+            </a>
+
+            <a href="#products" class="nav-link" data-page="products">
+                <i data-lucide="package"></i>
+                <span>Products</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-heading general-heading">GENERAL</div>
+
+        <nav class="navigation">
+
+            <a href="#settings" class="nav-link" data-page="settings">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="#help" class="nav-link" data-page="help">
+                <i data-lucide="circle-help"></i>
+                <span>Help Center</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <div class="upgrade-icon">
+                    <i data-lucide="zap"></i>
+                </div>
+
+                <strong>Upgrade your plan</strong>
+                <p>Unlock advanced analytics and reports.</p>
+
+                <button id="upgradeBtn">Explore Plans</button>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">SP</div>
+
+                <div class="profile-details">
+                    <strong>Shreeyash Patil</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <button class="profile-menu" id="profileBtn">
+                    <i data-lucide="more-vertical"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="header-left">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <div class="breadcrumb">Workspace / <span id="breadcrumbName">Overview</span></div>
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <p id="pageSubtitle">Welcome back! Here's what's happening with your business.</p>
+                </div>
+
+            </div>
+
+            <div class="top-actions">
+
+                <!-- SEARCH -->
+                <div class="action-wrapper">
+
+                    <button class="icon-btn" id="searchBtn" aria-label="Open search">
+                        <i data-lucide="search"></i>
+                    </button>
+
+                    <div class="dropdown-panel search-panel" id="searchPanel">
+
+                        <h3>Search Dashboard</h3>
+                        <p>Find customers and transactions</p>
+
+                        <div class="search-input-wrap">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="globalSearch"
+                                placeholder="Search anything..." autocomplete="off">
+                        </div>
+
+                        <div class="search-results" id="searchResults">
+                            <div class="search-empty">
+                                Start typing to search records
+                            </div>
+                        </div>
+
+                        <div class="search-footer">
+                            Search customers, IDs and amounts
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOTIFICATIONS -->
+                <div class="action-wrapper">
+
+                    <button class="icon-btn notification-btn"
+                        id="notificationBtn" aria-label="Notifications">
+
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge" id="notificationBadge">3</span>
+
+                    </button>
+
+                    <div class="dropdown-panel notification-panel"
+                        id="notificationPanel">
+
+                        <div class="dropdown-title">
+                            <div>
+                                <h3>Notifications</h3>
+                                <p id="notificationCount">3 unread messages</p>
+                            </div>
+
+                            <button id="markAllRead">Mark all read</button>
+                        </div>
+
+                        <div class="notification-list" id="notificationList">
+
+                            <div class="notification-item unread">
+                                <div class="notification-icon payment-icon">
+                                    <i data-lucide="wallet"></i>
+                                </div>
+
+                                <div class="notification-content">
+                                    <strong>New Payment Received</strong>
+                                    <p>Alex Morgan completed a $1,250 payment.</p>
+                                    <small>5 minutes ago</small>
+                                </div>
+
+                            </div>
+
+                            <div class="notification-item unread">
+                                <div class="notification-icon user-icon">
+                                    <i data-lucide="user-plus"></i>
+                                </div>
+
+                                <div class="notification-content">
+                                    <strong>New Customer Joined</strong>
+                                    <p>A new customer registered successfully.</p>
+                                    <small>20 minutes ago</small>
+                                </div>
+
+                            </div>
+
+                            <div class="notification-item unread">
+                                <div class="notification-icon alert-icon">
+                                    <i data-lucide="alert-circle"></i>
+                                </div>
+
+                                <div class="notification-content">
+                                    <strong>Payment Pending</strong>
+                                    <p>One transaction is waiting for confirmation.</p>
+                                    <small>1 hour ago</small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="notification-footer">
+                            You're all caught up!
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="top-avatar">SP</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD CONTENT -->
+        <section id="overview" class="page-section">
+
+            <!-- CONTROLS -->
+            <div class="dashboard-controls">
+
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    Dashboard Overview
+                    <span class="live-label">LIVE</span>
+                </div>
+
+                <div class="control-actions">
+
+                    <select id="dateFilter">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                    </select>
+
+                    <button class="export-btn" id="exportBtn">
+                        <i data-lucide="download"></i>
+                        Export Report
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- KPI CARDS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Revenue</span>
+                        <div class="stat-icon purple">
+                            <i data-lucide="wallet"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="revenueValue">$84,254</h2>
+
+                    <div class="stat-bottom positive">
+                        <i data-lucide="trending-up"></i>
+                        <strong>12.8%</strong>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Users</span>
+                        <div class="stat-icon blue">
+                            <i data-lucide="users"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="usersValue">24,580</h2>
+
+                    <div class="stat-bottom positive">
+                        <i data-lucide="trending-up"></i>
+                        <strong>8.4%</strong>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Users</span>
+                        <div class="stat-icon green">
+                            <i data-lucide="activity"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="activeValue">18,245</h2>
+
+                    <div class="stat-bottom positive">
+                        <i data-lucide="trending-up"></i>
+                        <strong>5.2%</strong>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Conversion Rate</span>
+                        <div class="stat-icon orange">
+                            <i data-lucide="target"></i>
+                        </div>
+                    </div>
+
+                    <h2 id="conversionValue">6.84%</h2>
+
+                    <div class="stat-bottom negative">
+                        <i data-lucide="trending-down"></i>
+                        <strong>1.2%</strong>
+                        <span>vs last month</span>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- CHARTS -->
+            <section class="charts-grid">
+
+                <div class="panel revenue-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Revenue Analytics</h3>
+                            <p>Track your business revenue performance</p>
+                        </div>
+
+                        <button class="more-btn" id="chartMoreBtn">
+                            <i data-lucide="ellipsis"></i>
+                        </button>
+                    </div>
+
+                    <div class="chart-summary">
+                        <h2 id="chartRevenue">$84,254</h2>
+                        <span class="growth-pill">↑ 12.8%</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="panel growth-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>User Growth</h3>
+                            <p>Customer distribution overview</p>
+                        </div>
+                    </div>
+
+                    <div class="doughnut-container">
+                        <canvas id="userChart"></canvas>
+                        <div class="doughnut-center">
+                            <strong>24.5K</strong>
+                            <span>Total Users</span>
+                        </div>
+                    </div>
+
+                    <div class="user-legend">
+                        <div>
+                            <span class="legend-dot purple-dot"></span>
+                            <span>New Users</span>
+                            <strong>65%</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot blue-dot"></span>
+                            <span>Returning Users</span>
+                            <strong>35%</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOWER ANALYTICS -->
+            <section class="bottom-grid">
+
+                <div class="panel activity-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Performance Overview</h3>
+                            <p>Key business performance indicators</p>
+                        </div>
+                    </div>
+
+                    <div class="performance-item">
+                        <div class="performance-heading">
+                            <span>Customer Satisfaction</span>
+                            <strong>92%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill satisfaction"></div>
+                        </div>
+                    </div>
+
+                    <div class="performance-item">
+                        <div class="performance-heading">
+                            <span>Sales Target</span>
+                            <strong>78%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill sales"></div>
+                        </div>
+                    </div>
+
+                    <div class="performance-item">
+                        <div class="performance-heading">
+                            <span>Monthly Growth</span>
+                            <strong>85%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill growth"></div>
+                        </div>
+                    </div>
+
+                    <div class="performance-item">
+                        <div class="performance-heading">
+                            <span>Retention Rate</span>
+                            <strong>88%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill retention"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="panel source-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Traffic Sources</h3>
+                            <p>Where your visitors come from</p>
+                        </div>
+                    </div>
+
+                    <div class="source-item">
+                        <div class="source-info">
+                            <span class="source-color source-purple"></span>
+                            <span>Direct Traffic</span>
+                            <strong>42%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill traffic-one"></div>
+                        </div>
+                    </div>
+
+                    <div class="source-item">
+                        <div class="source-info">
+                            <span class="source-color source-blue"></span>
+                            <span>Social Media</span>
+                            <strong>28%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill traffic-two"></div>
+                        </div>
+                    </div>
+
+                    <div class="source-item">
+                        <div class="source-info">
+                            <span class="source-color source-green"></span>
+                            <span>Organic Search</span>
+                            <strong>20%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill traffic-three"></div>
+                        </div>
+                    </div>
+
+                    <div class="source-item">
+                        <div class="source-info">
+                            <span class="source-color source-orange"></span>
+                            <span>Referral</span>
+                            <strong>10%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill traffic-four"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRANSACTIONS -->
+            <section class="panel transactions-panel" id="transactions">
+
+                <div class="panel-heading transaction-heading">
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Monitor your latest customer payments</p>
+                    </div>
+
+                    <button class="view-all-btn" id="viewAllBtn">
+                        View All
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+                </div>
+
+                <div class="table-toolbar">
+                    <div class="table-search">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="tableSearch"
+                            placeholder="Search transactions...">
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Transaction ID</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionBody">
+
+                            <tr>
+                                <td><strong>Alex Morgan</strong></td>
+                                <td>#TXN-20481</td>
+                                <td>Dec 07, 2026</td>
+                                <td>$1,250.00</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td><button class="row-action">•••</button></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Sophia Williams</strong></td>
+                                <td>#TXN-20480</td>
+                                <td>Dec 06, 2026</td>
+                                <td>$850.00</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td><button class="row-action">•••</button></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>James Anderson</strong></td>
+                                <td>#TXN-20479</td>
+                                <td>Dec 06, 2026</td>
+                                <td>$2,400.00</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td><button class="row-action">•••</button></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Olivia Brown</strong></td>
+                                <td>#TXN-20478</td>
+                                <td>Dec 05, 2026</td>
+                                <td>$560.00</td>
+                                <td><span class="status cancelled">Cancelled</span></td>
+                                <td><button class="row-action">•••</button></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Daniel Wilson</strong></td>
+                                <td>#TXN-20477</td>
+                                <td>Dec 04, 2026</td>
+                                <td>$1,780.00</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td><button class="row-action">•••</button></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <div class="no-table-results" id="noTableResults">
+                        No transactions found.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>© 2026 NEXORA Analytics. All rights reserved.</span>
+                <span>Designed for smarter business decisions.</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST MESSAGE -->
+<div class="toast" id="toast">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMessage">Action completed</span>
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
